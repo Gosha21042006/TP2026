@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>АИС «Тестирование учащихся» — ЛР 5</title>
+  <!-- Подключаем таблицу стилей -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Шапка сайта: заголовок, статус пользователя и меню навигации -->
+  <header>
+    <div class="row">
+      <h1>АИС «Тестирование учащихся»</h1>
+      <div>
+        <span id="user-name">Гость</span>
+        <a href="#login-section" class="btn">Войти ↓</a>
+      </div>
+    </div>
+    <p class="hint">Ссылки-якоря в меню ведут к соответствующим блокам на этой странице.</p>
+    <nav>
+      <a href="#filter-section">Поиск и фильтр</a>
+      <a href="#tests-section">Список тестов</a>
+      <a href="#edit-section">Добавить / изменить тест</a>
+      <a href="#delete-section">Удаление</a>
+      <a href="#admin-section">Администратор</a>
+      <a href="#error-section">Блок ошибки</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Блок ошибки (в макете показан как состояние приложения) -->
+    <section id="error-section" class="box error">
+      <h2>Сообщение об ошибке</h2>
+      <p id="error-text">Пример ошибки: заполните обязательные поля теста.</p>
+    </section>
+
+    <!-- Форма входа -->
+    <section id="login-section" class="box">
+      <h2>Вход в систему</h2>
+      <p class="hint">Кнопка «Войти» в шапке ведёт сюда. После входа появляются кнопки редактирования.</p>
+      <form id="login-form" class="row">
+        <label>Логин: <input type="text" name="login" placeholder="Петрова А.С." required></label>
+        <label>Пароль: <input type="password" name="password" placeholder="••••••"></label>
+        <button type="submit">Войти</button>
+      </form>
+    </section>
+
+    <!-- Форма поиска и фильтрации -->
+    <section id="filter-section" class="box">
+      <h2>Поиск и фильтрация тестов</h2>
+      <form id="filter-form" class="row">
+        <label>Поиск: <input type="text" name="search" placeholder="Название или описание"></label>
+        <label>Автор: <select id="filter-author" name="author"><option value="">Все авторы</option><option>Петрова А.С.</option><option>Иванов И.И.</option></select></label>
+        <label>Дисциплина: <select id="filter-discipline" name="discipline"><option value="">Все дисциплины</option><option>Веб-технологии</option><option>Базы данных</option></select></label>
+        <button type="submit">Найти</button>
+        <button type="button" id="filter-reset-btn">Сбросить</button>
+      </form>
+      <div id="sort-bar" class="row">
+        <span class="hint">Сортировка списка ниже:</span>
+        <button type="button" data-sort="createdAt">По дате</button>
+        <button type="button" data-sort="title">По названию</button>
+        <button type="button" data-sort="timeLimit">По времени</button>
+      </div>
+    </section>
+
+    <!-- Список тестов (в ЛР 5 карточки заданы статически в HTML) -->
+    <section id="tests-section" class="box">
+      <h2>Список тестов</h2>
+      <p class="hint">Кнопки «Изменить» и «Удалить» связаны с формами ниже ↓</p>
+      <div id="tests-list" class="grid">
+        <article class="card">
+          <h3>Основы HTML5</h3>
+          <p><strong>Дисциплина:</strong> Веб-технологии | <strong>Время:</strong> 20 мин</p>
+          <p>Проверка знаний семантических тегов и структуры страницы.</p>
+          <p class="hint">Автор: Петрова А.С. | Дата: 01.10.2026</p>
+          <a href="#edit-section" class="btn">Изменить ↓</a> <a href="#delete-section" class="btn">Удалить ↓</a>
+        </article>
+        <article class="card">
+          <h3>Основы CSS3</h3>
+          <p><strong>Дисциплина:</strong> Веб-технологии | <strong>Время:</strong> 25 мин</p>
+          <p>Селекторы, отступы, рамки и базовая вёрстка блоков.</p>
+          <p class="hint">Автор: Петрова А.С. | Дата: 05.10.2026</p>
+          <a href="#edit-section" class="btn">Изменить ↓</a> <a href="#delete-section" class="btn">Удалить ↓</a>
+        </article>
+        <article class="card">
+          <h3>Реляционные базы данных</h3>
+          <p><strong>Дисциплина:</strong> Базы данных | <strong>Время:</strong> 30 мин</p>
+          <p>Нормальные формы, ключи и связи между таблицами.</p>
+          <p class="hint">Автор: Иванов И.И. | Дата: 10.10.2026</p>
+          <a href="#edit-section" class="btn">Изменить ↓</a> <a href="#delete-section" class="btn">Удалить ↓</a>
+        </article>
+        <article class="card">
+          <h3>Язык запросов SQL</h3>
+          <p><strong>Дисциплина:</strong> Базы данных | <strong>Время:</strong> 35 мин</p>
+          <p>Выборка данных, фильтрация WHERE и группировка.</p>
+          <p class="hint">Автор: Иванов И.И. | Дата: 12.10.2026</p>
+          <a href="#edit-section" class="btn">Изменить ↓</a> <a href="#delete-section" class="btn">Удалить ↓</a>
+        </article>
+      </div>
+      <p class="hint">Кнопка ниже подгружает следующие 10 тестов в список ↑</p>
+      <button type="button" id="load-more-btn">Загрузить ещё 10</button>
+    </section>
+
+    <!-- Форма добавления / редактирования теста -->
+    <section id="edit-section" class="box">
+      <h2>Добавить или изменить тест</h2>
+      <p class="hint">Кнопка «Сохранить» добавляет новый тест в список выше ↑ или обновляет выбранный.</p>
+      <form id="test-form" class="col">
+        <input type="hidden" name="id">
+        <label>Название теста: <input type="text" name="title" required></label>
+        <label>Дисциплина: <input type="text" name="discipline" required></label>
+        <label>Время на тест (мин): <input type="number" name="timeLimit" min="1" value="20" required></label>
+        <label>Описание (&lt; 200 символов): <textarea name="description" maxlength="199" required></textarea></label>
+        <label>Ссылка на фото (необязательно): <input type="text" name="photoLink"></label>
+        <button type="submit">Сохранить тест</button>
+      </form>
+    </section>
+
+    <!-- Подтверждение удаления -->
+    <section id="delete-section" class="box">
+      <h2>Подтверждение удаления</h2>
+      <p id="delete-text">Вы уверены, что хотите удалить выбранный тест?</p>
+      <button type="button" id="confirm-delete-btn">Подтвердить удаление</button>
+      <button type="button" id="cancel-delete-btn">Отмена</button>
+    </section>
+
+    <!-- Форма администратора для управления пользователями -->
+    <section id="admin-section" class="box">
+      <h2>Панель администратора (пользователи)</h2>
+      <p class="hint">Добавление и удаление учётных записей учащихся и преподавателей.</p>
+      <form id="admin-form" class="row">
+        <label>Имя пользователя: <input type="text" name="username" placeholder="Сидоров П.П." required></label>
+        <label>Роль: <select name="role"><option>Учащийся</option><option>Преподаватель</option></select></label>
+        <button type="submit">Добавить</button>
+        <button type="button" id="admin-remove-btn">Удалить по имени</button>
+      </form>
+      <ul id="users-list">
+        <li>Петрова А.С. (Преподаватель)</li>
+        <li>Иванов И.И. (Преподаватель)</li>
+        <li>Коваленко Г.А. (Учащийся)</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer>
+    <p>АИС «Тестирование учащихся» (вариант 7) | БГУ ФПМИ | 2026</p>
+  </footer>
+</body>
+</html>
